@@ -1,0 +1,19 @@
+{
+  "name": "Pokemon Emerald - WGPU Web Port",
+  "short_name": "Emerald",
+  "description": "A Rust/WGPU widescreen web port of Pokemon Emerald. Requires your own ROM.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c0f14",
+  "theme_color": "#0c0f14",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

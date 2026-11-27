@@ -10,6 +10,8 @@ const soundEl = document.getElementById('sound');
 const startBtn = document.getElementById('start');
 const fullscreenBtn = document.getElementById('fullscreen');
 const shaEl = document.getElementById('sha');
+const onscreenEl = document.getElementById('onscreen');
+const touchRoot = document.getElementById('touch-controls');
 
 let romLoaded = false;
 
@@ -31,6 +33,45 @@ async function main() {
   status('WebAssembly ready. Choose your Emerald ROM to begin.');
 }
 main().catch((e) => status('Failed to load: ' + e));
+
+// Onscreen gamepad: one entry per active pointer so multi-touch works
+// (e.g. holding B while pressing the D-pad).
+const activePointers = new Map();
+
+function showOnscreen(visible) {
+  touchRoot.classList.toggle('visible', visible);
+  onscreenEl.checked = visible;
+}
+
+function bindOnscreenControls() {
+  for (const button of touchRoot.querySelectorAll('[data-key]')) {
+    const key = button.dataset.key;
+    button.addEventListener('pointerdown', (event) => {
+      event.preventDefault();
+      activePointers.set(event.pointerId, key);
+      try { button.setPointerCapture(event.pointerId); } catch (_) { /* synthetic events */ }
+      button.classList.add('pressed');
+      core.key_down(key);
+      // Mobile browsers suspend audio until a gesture; recover here too.
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    });
+    const release = (event) => {
+      if (activePointers.get(event.pointerId) === key) {
+        core.key_up(key);
+        activePointers.delete(event.pointerId);
+      }
+      button.classList.remove('pressed');
+    };
+    button.addEventListener('pointerup', release);
+    button.addEventListener('pointercancel', release);
+    button.addEventListener('lostpointercapture', release);
+  }
+}
+bindOnscreenControls();
+
+// Touch devices get the pad by default; everyone can toggle it manually.
+showOnscreen(navigator.maxTouchPoints > 0 || 'ontouchstart' in window);
+onscreenEl.addEventListener('change', () => showOnscreen(onscreenEl.checked));
 
 romInput.addEventListener('change', async () => {
   const file = romInput.files[0];
@@ -150,3 +191,9 @@ window.addEventListener('keyup', (e) => {
 });
 window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
