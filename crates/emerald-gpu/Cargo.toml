@@ -1,0 +1,17 @@
+[package]
+name = "emerald-gpu"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "WGPU presentation of the GBA framebuffer with widescreen scaling"
+
+[dependencies]
+emerald-common = { path = "../emerald-common" }
+screen = { path = "../../gba-recomp/crates/screen", default-features = false }
+wgpu = "30"
+bytemuck = "1"
+# Pin transitive naga dependency to a rustc 1.87-compatible release.
+ordered-float = "=5.0.0"
+
+[dev-dependencies]
+naga = { version = "30", features = ["wgsl-in"] }

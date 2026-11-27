@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pokemon Emerald - Rust / WGPU widescreen web port</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='14' font-size='14'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Pokemon Emerald <span>Rust &middot; WGPU &middot; widescreen</span></h1>
+      <p class="notice">
+        This project contains <strong>no game data</strong>. You must supply your own
+        legally obtained copy of <em>Pokemon - Emerald Version (USA, Europe)</em>; it is
+        validated locally by checksum before it will run. The ROM never leaves your browser.
+      </p>
+    </header>
+
+    <section class="setup" id="setup">
+      <label class="file">
+        <span>1. Your Emerald ROM (.gba) <b>required</b></span>
+        <input type="file" id="rom" accept=".gba" />
+      </label>
+      <label class="file">
+        <span>2. GBA BIOS dump (16 KiB) <i>optional</i></span>
+        <input type="file" id="bios" accept=".bin,.rom" />
+      </label>
+      <div class="settings">
+        <label>
+          Screen shape
+          <select id="aspect">
+            <option value="16:9" selected>16:9 widescreen</option>
+            <option value="16:10">16:10</option>
+            <option value="21:9">21:9 ultrawide</option>
+            <option value="4:3">4:3 classic</option>
+            <option value="native">Native 3:2</option>
+            <option value="stretch">Stretch to fill</option>
+          </select>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="integer" />
+          Integer (pixel-perfect) scaling
+        </label>
+        <label class="check">
+          <input type="checkbox" id="sound" checked />
+          Sound
+        </label>
+        <button id="start" disabled>Start</button>
+        <button id="fullscreen" class="secondary" title="Toggle fullscreen (F)">Fullscreen</button>
+      </div>
+      <p class="status" id="status">Loading WebAssembly&hellip;</p>
+      <p class="sha">Expected ROM SHA-256: <code id="sha">&hellip;</code></p>
+    </section>
+
+    <section class="screen-wrap">
+      <canvas id="screen" width="1280" height="720" tabindex="0"></canvas>
+    </section>
+
+    <section class="controls">
+      <h2>Controls</h2>
+      <p>
+        <kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> move &middot;
+        <kbd>Z</kbd> A &middot; <kbd>X</kbd> B &middot;
+        <kbd>Enter</kbd> Start &middot; <kbd>Shift</kbd> Select &middot;
+        <kbd>Q</kbd> L &middot; <kbd>E</kbd> R
+      </p>
+      <p class="fineprint">
+        Native resolution is 240&times;160. Widescreen modes fit that image into the
+        chosen aspect ratio without distortion; black bars are drawn by the GPU shader.
+      </p>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

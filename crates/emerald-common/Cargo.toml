@@ -1,0 +1,9 @@
+[package]
+name = "emerald-common"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "ROM identity checks and widescreen geometry for the Emerald web port"
+
+[dependencies]
+sha2 = "=0.10.8"

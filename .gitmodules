@@ -1,0 +1,3 @@
+[submodule "gba-recomp"]
+	path = gba-recomp
+	url = https://github.com/JRickey/gba-recomp.git

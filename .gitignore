@@ -1,0 +1,13 @@
+# Build output and generated JS glue
+target/
+web/pkg/
+release/
+
+# Never commit game data or a BIOS dump. The player supplies these.
+*.gba
+*.zip
+gba_bios*.bin
+*.sav
+*.srm
+*.fla
+*.eep

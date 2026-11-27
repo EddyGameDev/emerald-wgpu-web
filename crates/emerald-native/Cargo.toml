@@ -1,0 +1,19 @@
+[package]
+name = "emerald-native"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Native WGPU desktop window for the Emerald web port"
+
+[[bin]]
+name = "emerald-native"
+path = "src/main.rs"
+
+[dependencies]
+emerald-common = { path = "../emerald-common" }
+emerald-gpu = { path = "../emerald-gpu" }
+gba-core = { path = "../../gba-recomp/crates/gba-core" }
+wgpu = "30"
+winit = "0.30"
+futures-lite = "2"
+raw-window-handle = "0.6"
